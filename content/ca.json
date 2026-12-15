@@ -1,0 +1,133 @@
+{
+  "lang": "ca",
+  "meta_title": "Arnau Obiols · Curadoria musical i programació artística, Barcelona",
+  "meta_description": "Curadoria musical i programació artística per a marques, hotels, restaurants, bars i agències d'esdeveniments. Liderat per Arnau Obiols, Barcelona.",
+  "nav": {
+    "contact": "Contacte",
+    "about": "Sobre"
+  },
+  "ui": {
+    "more": "Llegeix més"
+  },
+  "hero": {
+    "title": "Curadoria musical i programació artística",
+    "text": "Per a marques, hotels, restaurants, bars i agències d'esdeveniments.",
+    "cta": "Contacta"
+  },
+  "statement": {
+    "big": "La música, una eina de disseny per als espais",
+    "specs": [
+      "15+ anys",
+      "200+ músics i DJs",
+      "20 clients seleccionats",
+      "Barcelona"
+    ]
+  },
+  "intro": {
+    "label": "Els primers segons",
+    "big": "En els primers segons dins d'un espai, el client decideix si és al lloc adequat.",
+    "more": "Per això el nostre objectiu és clar: crear experiències sonores memorables que reforcin la identitat de marca, connectin emocionalment amb el públic i converteixin una visita en una experiència única."
+  },
+  "collection": {
+    "label": "Col·lecció",
+    "items": [
+      {
+        "name": "Set",
+        "sub": "Programació de DJ i música en directe",
+        "specs": [
+          "DJ",
+          "Selector",
+          "Banda en directe",
+          "Qualsevol estil"
+        ],
+        "text": "Sessions de DJ, selectors i bandes en directe per a locals, activacions de marca i esdeveniments especials.",
+        "more": "Ens adaptem a qualsevol estil o gènere musical i triem el talent adequat per a cada context, tenint en compte el flux de públic, els horaris, el tipus d'experiència i els objectius del projecte."
+      },
+      {
+        "name": "Playlist",
+        "sub": "Playlists curades",
+        "specs": [
+          "Hora del dia",
+          "Dia de la setmana",
+          "Temporada",
+          "Retail i hostaleria"
+        ],
+        "text": "Playlists a mida per a retail i hostaleria que evolucionen amb l'hora del dia, el dia de la setmana i la temporada.",
+        "more": "Entenem la música com una eina de disseny que defineix com es percep un espai i com el viuen els seus clients. Plans: Essential, Signature i Flagship."
+      },
+      {
+        "name": "Identitat",
+        "sub": "Identitat sonora de marca",
+        "specs": [
+          "Sensibilitat artística",
+          "Pensament estratègic",
+          "Coneixement cultural",
+          "El conegut i el descobriment"
+        ],
+        "text": "Identitats sonores de marca que equilibren el que és conegut amb el descobriment.",
+        "more": "La nostra curadoria combina sensibilitat artística, pensament estratègic i coneixement cultural perquè les marques es diferenciïn amb personalitat i propòsit. La música es programa amb intel·ligència per arribar al públic en el moment just."
+      }
+    ]
+  },
+  "network": {
+    "label": "Xarxa",
+    "big": "200+ músics i DJs"
+  },
+  "roster": {
+    "label": "Xarxa",
+    "stat": "200+",
+    "stat_label": "Músics i DJs",
+    "text": "El talent adequat per a cada context, des de la programació habitual fins a esdeveniments especials i activacions de marca."
+  },
+  "about": {
+    "label": "Experiència",
+    "big": "Liderat per Arnau Obiols",
+    "text": "Consultor musical i productor a Barcelona, amb més de quinze anys en programació i consultoria musical per a marques i hostaleria.",
+    "projects_label": "Director musical",
+    "brands_label": "Marques de luxe"
+  },
+  "about_sign": "Curat per",
+  "closing": {
+    "big": "La música adequada converteix una visita en una experiència, i una experiència en fidelitat a la marca."
+  },
+  "clients": {
+    "label": "Clients seleccionats"
+  },
+  "cta": {
+    "big": "Parlem del teu espai.",
+    "button": "Contacta"
+  },
+  "footer": {
+    "rights": "Barcelona"
+  },
+  "run": {
+    "label": "Què fem",
+    "items": [
+      "Selecció d'artistes",
+      "Programació de DJ",
+      "Bandes i músics en directe",
+      "Bookings",
+      "Relació amb artistes",
+      "Calendaris",
+      "Conceptes de programació",
+      "Coordinació de producció"
+    ],
+    "nav": "Què fem"
+  },
+  "around": {
+    "label": "Construïm la programació al voltant de",
+    "items": [
+      "Els clients que vols atreure",
+      "L'atmosfera que vols crear",
+      "La identitat de la marca",
+      "El ritme del dia",
+      "L'energia de la sala",
+      "La raó perquè et tornin a triar"
+    ],
+    "nav": "Com ho fem"
+  },
+  "bx": {
+    "pre": "De la música de fons a l'",
+    "big": "Experiència de marca"
+  }
+}

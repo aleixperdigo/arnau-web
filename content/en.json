@@ -1,0 +1,133 @@
+{
+  "lang": "en",
+  "meta_title": "Arnau Obiols · Music curation & artist programming, Barcelona",
+  "meta_description": "Music curation and artist programming for brands, hotels, restaurants, bars and event agencies. Led by Arnau Obiols, Barcelona.",
+  "nav": {
+    "contact": "Contact",
+    "about": "About"
+  },
+  "ui": {
+    "more": "Read more"
+  },
+  "hero": {
+    "title": "Music curation & artist programming",
+    "text": "For brands, hotels, restaurants, bars and event agencies.",
+    "cta": "Get in touch"
+  },
+  "statement": {
+    "big": "Music, a design tool for spaces",
+    "specs": [
+      "15+ years",
+      "200+ musicians & DJs",
+      "20 selected clients",
+      "Barcelona"
+    ]
+  },
+  "intro": {
+    "label": "The first seconds",
+    "big": "In the first few seconds of entering a space, customers decide whether they are in the right place.",
+    "more": "That is why our goal is clear: to create memorable sonic experiences that reinforce brand identity, foster emotional connections with audiences and transform a visit into a unique experience."
+  },
+  "collection": {
+    "label": "Collection",
+    "items": [
+      {
+        "name": "Set",
+        "sub": "DJ & live music programming",
+        "specs": [
+          "DJ",
+          "Selector",
+          "Live band",
+          "Any style"
+        ],
+        "text": "DJ sets, selectors and live bands for hospitality venues, brand activations and special events.",
+        "more": "We adapt to any musical style or genre, selecting the right talent for each context while considering audience flow, schedules, type of experience and project objectives."
+      },
+      {
+        "name": "Playlist",
+        "sub": "Curated playlists",
+        "specs": [
+          "Time of day",
+          "Day of the week",
+          "Season",
+          "Retail & hospitality"
+        ],
+        "text": "Tailor-made playlists for retail and hospitality that evolve with the time of day, the day of the week and the season.",
+        "more": "We understand music as a design tool that directly shapes how a space is perceived and how guests experience it. Plans: Essential, Signature and Flagship."
+      },
+      {
+        "name": "Identity",
+        "sub": "Brand sound identity",
+        "specs": [
+          "Artistic sensitivity",
+          "Strategic thinking",
+          "Cultural insight",
+          "Familiarity & discovery"
+        ],
+        "text": "Brand sound identities that balance familiarity with discovery.",
+        "more": "Our curation combines artistic sensitivity, strategic thinking and cultural insight to help brands stand out with personality and purpose. Music is programmed intelligently so it reaches the audience at the right moment."
+      }
+    ]
+  },
+  "network": {
+    "label": "Network",
+    "big": "200+ musicians and DJs"
+  },
+  "roster": {
+    "label": "Network",
+    "stat": "200+",
+    "stat_label": "Musicians and DJs",
+    "text": "The right talent for every context, from regular programming to special events and brand activations."
+  },
+  "about": {
+    "label": "Experience",
+    "big": "Led by Arnau Obiols",
+    "text": "Music consultant and producer based in Barcelona, with over fifteen years in music programming and consultancy for brands and hospitality.",
+    "projects_label": "Musical director",
+    "brands_label": "Luxury brands"
+  },
+  "about_sign": "Curated by",
+  "closing": {
+    "big": "The right music turns a visit into an experience, and an experience into lasting brand loyalty."
+  },
+  "clients": {
+    "label": "Selected clients"
+  },
+  "cta": {
+    "big": "Let's talk about your space.",
+    "button": "Get in touch"
+  },
+  "footer": {
+    "rights": "Barcelona"
+  },
+  "run": {
+    "label": "What we run",
+    "items": [
+      "Artist selection",
+      "DJ programming",
+      "Live bands & musicians",
+      "Bookings",
+      "Artist relations",
+      "Scheduling",
+      "Programming concepts",
+      "Production coordination"
+    ],
+    "nav": "What we run"
+  },
+  "around": {
+    "label": "We build programmes around",
+    "items": [
+      "The customers you want to attract",
+      "The atmosphere you want to create",
+      "The identity of the brand",
+      "The rhythm of the day",
+      "The energy of the room",
+      "The reason people should choose you again"
+    ],
+    "nav": "How we do it"
+  },
+  "bx": {
+    "pre": "From background music to",
+    "big": "Brand experience"
+  }
+}

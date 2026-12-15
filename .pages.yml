@@ -1,0 +1,98 @@
+# Pages CMS (pagescms.org): Arnau edita aquí textos, roster y clientes; al guardar, Cloudflare reconstruye la web.
+media:
+  input: img
+  output: /img
+  extensions: [webp, jpg, jpeg, png]
+
+x-text: &text
+  - {name: lang, type: string, hidden: true}
+  - {name: meta_title, label: Título (Google), type: string}
+  - {name: meta_description, label: Descripción (Google), type: text}
+  - name: nav
+    type: object
+    fields: [{name: contact, type: string}]
+  - name: ui
+    type: object
+    fields: [{name: more, label: Texto del botón desplegable, type: string}]
+  - name: hero
+    label: Portada
+    type: object
+    fields: [{name: title, type: string}, {name: text, type: text}, {name: cta, type: string}]
+  - name: intro
+    label: Los primeros segundos
+    type: object
+    fields: [{name: label, type: string}, {name: big, type: text}, {name: more, label: Desplegable, type: text}]
+  - name: services
+    label: Servicios
+    type: object
+    fields:
+      - {name: label, type: string}
+      - {name: title, type: string}
+      - name: items
+        type: object
+        list: true
+        fields: [{name: title, type: string}, {name: short, type: text}, {name: more, label: Desplegable, type: text}]
+      - {name: packages_label, type: string}
+      - {name: packages, type: string, list: true}
+      - {name: packages_note, type: string}
+  - name: curation
+    label: Curaduría
+    type: object
+    fields: [{name: label, type: string}, {name: big, type: string}, {name: more, label: Desplegable, type: text}]
+  - name: rhythm
+    label: Playlists dinámicas
+    type: object
+    fields:
+      - {name: label, type: string}
+      - {name: big, type: string}
+      - name: items
+        type: object
+        list: true
+        fields: [{name: when, type: string}, {name: title, type: string}]
+  - name: roster
+    label: Red de artistas
+    type: object
+    fields: [{name: label, type: string}, {name: stat, type: string}, {name: stat_label, type: string}, {name: text, type: text}]
+  - name: about
+    label: Experiencia
+    type: object
+    fields: [{name: label, type: string}, {name: big, type: string}, {name: text, type: text}, {name: projects_label, type: string}, {name: brands_label, type: string}]
+  - name: closing
+    label: Frase final
+    type: object
+    fields: [{name: big, type: text}]
+  - name: clients
+    type: object
+    fields: [{name: label, type: string}]
+  - name: cta
+    label: Contacto final
+    type: object
+    fields: [{name: big, type: string}, {name: button, type: string}]
+  - name: footer
+    type: object
+    fields: [{name: rights, type: string}]
+
+content:
+  - name: site
+    label: Datos generales (marca, email, roster, clientes)
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - {name: brand, label: Nombre de marca, type: string}
+      - {name: brand_short, type: string}
+      - {name: city, type: string}
+      - {name: email, label: Email de contacto, type: string}
+      - {name: instagram, label: Usuario de Instagram, type: string}
+      - {name: domain, type: string}
+      - {name: projects, label: Proyectos, type: string, list: true}
+      - {name: brands, label: Marcas, type: string, list: true}
+      - {name: clients, label: Clientes (cinta), type: string, list: true}
+      - name: roster
+        label: Roster de artistas
+        type: object
+        list: true
+        fields: [{name: name, label: Nombre, type: string}, {name: role, label: Rol, type: string}, {name: img, label: Foto, type: image}]
+  - {name: en, label: Textos EN, type: file, path: content/en.json, format: json, fields: *text}
+  - {name: es, label: Textos ES, type: file, path: content/es.json, format: json, fields: *text}
+  - {name: ca, label: Textos CA, type: file, path: content/ca.json, format: json, fields: *text}

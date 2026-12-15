@@ -1,0 +1,72 @@
+{
+  "brand": "Arnau Obiols",
+  "brand_short": "AO",
+  "city": "Barcelona",
+  "email": "",
+  "instagram": "arnauobiols",
+  "domain": "",
+  "projects": [
+    "W Barcelona",
+    "Casa Bonay",
+    "The Hoxton",
+    "Honest Greens",
+    "EDITION Barcelona"
+  ],
+  "brands": [
+    "Louis Vuitton",
+    "Hermès",
+    "Chanel",
+    "Armani",
+    "Michael Kors",
+    "Carolina Herrera"
+  ],
+  "clients": [
+    "Louis Vuitton",
+    "Chanel",
+    "Nike",
+    "Adidas",
+    "Armani",
+    "Carolina Herrera",
+    "Michael Kors",
+    "Mango",
+    "Zara",
+    "H&M",
+    "Stradivarius",
+    "Desigual",
+    "Etnia Barcelona",
+    "W",
+    "Marriott",
+    "Beefeater",
+    "Corona",
+    "Honest Greens",
+    "The Hoxton",
+    "Casa Bonay"
+  ],
+  "roster": [
+    {
+      "name": "Arnau Obiols",
+      "role": "DJ · hybrid live set",
+      "img": "arnau-club.webp"
+    },
+    {
+      "name": "Isa Rojas",
+      "role": "DJ",
+      "img": "isa-rojas.webp"
+    },
+    {
+      "name": "Tomás",
+      "role": "Piano & live band",
+      "img": "tomas-piano.webp"
+    },
+    {
+      "name": "Pending name",
+      "role": "DJ · in-store",
+      "img": "in-store.webp"
+    },
+    {
+      "name": "Pending name",
+      "role": "DJ · vinyl",
+      "img": "vinyl-blue.webp"
+    }
+  ]
+}
