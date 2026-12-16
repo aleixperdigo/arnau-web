@@ -204,3 +204,12 @@ html:not(.v1) .closing{height:160vh}
 html:not(.v1) .about{position:sticky;top:var(--stk,0px);z-index:0;transform-origin:50% 100%;scale:calc(1 - var(--eat,0) * .1);opacity:calc(1 - var(--eat,0) * .7)}
 html:not(.v1) .closing{position:relative;z-index:1;border-radius:calc((1 - var(--eat,0)) * 48px) calc((1 - var(--eat,0)) * 48px) 0 0}
 html:not(.v1) :is(.clients,.cta){position:relative;z-index:1;background:var(--bg)}  /* tapen l'about enganxat, que seguiria darrere fins al final */
+/* mòbil v2: tipografia un 20% més gran (rem i cos), menys els logos; el text de les fitxes Set/Playlist/Identity un 10% més petit */
+@media (max-width:820px){
+  html:not(.v1){font-size:120%}
+  html:not(.v1) body{font-size:13.8px}
+  html:not(.v1) .roster{font-size:31px}
+  html:not(.v1) .roster li{flex-direction:column;gap:4px;text-align:left}html:not(.v1) .roster li span:last-child{font-size:.55em}  /* nom a dalt, rol a sota: no surt de la pantalla */
+  html:not(.v1) .clients ul{font-size:calc(1rem / 1.2)}
+  html:not(.v1) .sheet .say{font-size:36px}
+}
