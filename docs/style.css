@@ -175,3 +175,6 @@ html:not(.v1) .closing{--bg:#ff2e93;--ink:#0e0e0e;--mute:#0e0e0e99}
 html:not(.v1) .sky{aspect-ratio:16/3.4}
 html:not(.v1) .card h3{font-size:clamp(1.7rem,2.6vw,2.6rem);max-width:18ch}
 html:not(.v1) .card p{font-size:clamp(1.1rem,1.35vw,1.3rem);max-width:32ch}
+html:not(.v1) .card{padding:0 clamp(16px,3.6vw,64px)}
+html:not(.v1) .card :is(h3,p){max-width:none}
+html:not(.v1) .sky{aspect-ratio:16/5}
