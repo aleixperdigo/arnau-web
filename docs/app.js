@@ -70,6 +70,8 @@ const lists = [...document.querySelectorAll('.list')].map(sec => ({ sec, rows: [
 const cards = [...document.querySelectorAll('.card')], cardsBox = document.querySelector('.cards');
 function frame() {
   const vh = innerHeight;
+  // les fitxes fixes fan servir la mateixa alçada que els càlculs (100svh no coincideix amb innerHeight a Safari i navegadors in-app: tallava el títol)
+  document.documentElement.style.setProperty("--vhpx", vh + "px");
   // fichas: cada una sube desde abajo con el scroll, escalonadas (en móvil van apiladas y cada una usa su propia posición)
   if (cardsBox && !still) { const stacked = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop; cards.forEach((c, i) => { const top = cardsBox.getBoundingClientRect().top + c.offsetTop - cards[0].offsetTop; c.style.setProperty('--cp', ease((vh - top) / (vh * (stacked ? .8 : .22)) - (stacked ? 0 : i)).toFixed(3)); }); }
   // cada palabra se aparta según lo cerca que pasen los puntos de su línea

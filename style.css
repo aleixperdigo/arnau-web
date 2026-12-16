@@ -58,7 +58,7 @@ ul,ol{list-style:none}
 
 /* objetos de la colección */
 .obj{position:relative;height:280vh}
-.obj .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.obj .pin{position:sticky;top:0;height:var(--vhpx,100svh);overflow:hidden}
 .word{position:absolute;left:0;right:0;bottom:-.12em;text-align:center;font-weight:400;font-size:clamp(3.4rem,15vw,17rem);line-height:1;transform-origin:50% 0;transform:translateY(calc((1 - var(--wo,0)) * 100% + var(--wy,0px))) scale(var(--ws,1))}
 .shot{position:absolute;left:50%;top:var(--top,50%);width:var(--w,100vw);height:var(--h,100svh);translate:-50% -50%;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
@@ -110,11 +110,11 @@ ul,ol{list-style:none}
 .cols li{padding:6px 0;border-bottom:1px solid #d6d3d0}
 
 .closing{height:380vh;padding:0 3vw}
-.closing .pin2{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.closing .pin2{position:sticky;top:0;height:var(--vhpx,100svh);display:grid;place-items:center;overflow:hidden}
 .closing .w{display:inline-block;will-change:transform;transform:translateX(calc(var(--d) * (1 - var(--p,1)) * 70vw));opacity:calc(.15 + var(--p,1) * .85)}
 /* índices con rayas: la sección se queda fija y cada fila sube desde abajo de la pantalla hasta su sitio, una a una con el scroll */
 .list{height:calc(100svh + (var(--n) - 1) * 45vh)}
-.lpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.lpin{position:sticky;top:0;height:var(--vhpx,100svh);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
 .lpin::before,.lpin::after{content:"";flex:7}.lpin::after{flex:13}  /* hueco de arriba un 30 % menor que centrado */
 .list .label{text-align:center;color:var(--ink);font-size:clamp(1.3rem,2.4vw,2.4rem);margin-bottom:3vh}
 .list ol{list-style:none;margin:0;padding:0}
