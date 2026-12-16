@@ -172,3 +172,6 @@ html:not(.v1) footer{margin-top:0;padding:26vh var(--pad) var(--pad)}
 html:not(.v1) .hero h1{font-size:clamp(2.47rem,5.2vw,5.46rem)}
 html:not(.v1) .hero p{font-size:clamp(.99rem,2.34vw,2.16rem)}
 html:not(.v1) .closing{--bg:#ff2e93;--ink:#0e0e0e;--mute:#0e0e0e99}
+html:not(.v1) .sky{aspect-ratio:16/3.4}
+html:not(.v1) .card h3{font-size:clamp(1.7rem,2.6vw,2.6rem);max-width:18ch}
+html:not(.v1) .card p{font-size:clamp(1.1rem,1.35vw,1.3rem);max-width:32ch}
