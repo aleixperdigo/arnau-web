@@ -80,7 +80,8 @@ function frame() {
     ws.forEach((w, i) => w.style.setProperty('--p', ease((t - i / n * .75) / .3)));
   }
   // la frase gigante sale de debajo de la foto de portada: empieza escondida tras ella y baja más despacio que el scroll
-  bar.classList.toggle('light', hero.getBoundingClientRect().bottom > 40 || objs.some(o => { const r = o.sec.getBoundingClientRect(); return r.top <= 40 && r.top > -vh * .35; }));
+  const dark = [...document.querySelectorAll('.list,.cta,footer')];
+  bar.classList.toggle('light', hero.getBoundingClientRect().bottom > 40 || objs.some(o => { const r = o.sec.getBoundingClientRect(); return r.top <= 40 && r.top > -vh * .35; }) || (!document.documentElement.classList.contains('v1') && dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; })));
   let cur = secs[0];
   for (const s of secs) if (s.getBoundingClientRect().top < vh * .5) cur = s;
   if (now.textContent !== cur.dataset.title) now.textContent = cur.dataset.title;
@@ -135,4 +136,11 @@ document.querySelectorAll('a[href^="#obj"]').forEach(a => a.addEventListener('cl
   const s = document.querySelector(a.hash); if (!s) return;
   e.preventDefault(); history.replaceState(null, '', a.hash);
   scrollTo({ top: s.getBoundingClientRect().top + scrollY + innerHeight * 1.1, behavior: 'smooth' });
+}));
+
+// asterisc: alterna tipografia v2 (Arnau) ⇄ v1 (Marcellus) i ho recorda
+document.querySelectorAll('.ver').forEach(b => b.addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('v1');
+  try { on ? localStorage.ver = 'v1' : localStorage.removeItem('ver'); } catch (e) {}
+  dispatchEvent(new Event('resize'));
 }));

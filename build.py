@@ -56,14 +56,14 @@ def page(c, lang):
     roster = ''.join(f'<li data-img="{src(x["img"])}"><span>{e(x["name"])}</span><span>{e(x["role"])}</span></li>' for x in s['roster'] if not x['name'].lower().startswith('pending'))
     lst = lambda k: f'<section id="{k}" class="list" style="--n:{len(c[k]["items"])}" data-title="{e(c[k]["nav"])}"><div class="lpin"><p class="label">{e(c[k]["nav"])}:</p><ol>' + ''.join(f'<li><span>{i+1:02d}</span><h3>{e(x)}</h3></li>' for i, x in enumerate(c[k]["items"])) + '</ol></div></section>'
     col = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
-    return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><script>try{{if(localStorage.ver=="v1")document.documentElement.classList.add("v1")}}catch(e){{}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(c["meta_title"])}</title><meta name="description" content="{e(c["meta_description"])}">
 <meta property="og:title" content="{e(c["meta_title"])}"><meta property="og:description" content="{e(c["meta_description"])}"><meta property="og:image" content="/img/arnau-booth.webp">
 {alt}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wdth,wght@62..125,100..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/img/arnau-white-hero.webp"><link rel="stylesheet" href="/style.css?v={V}"></head><body>
 <header class="bar"><a class="logo" href="{pre or "/"}"><i></i>{e(s["brand"])}</a><ol class="index">{index}</ol>
-<span id="now"></span><nav><a href="#about">{e(c["nav"]["about"])}</a><a href="{mail}">{e(c["nav"]["contact"])}</a><span class="langs">{langs}</span></nav></header>
+<span id="now"></span><nav><a href="#about">{e(c["nav"]["about"])}</a><a href="{mail}">{e(c["nav"]["contact"])}</a><span class="langs">{langs}</span><button class="ver" type="button" title="Versió anterior / previous version" aria-label="Versió anterior">*</button></nav></header>
 <main>
 <section class="hero" data-title=""><img src="/img/arnau-white-hero.webp" alt="{e(s["brand"])}" fetchpriority="high" decoding="sync" onload="document.fonts.ready.then(() => this.parentNode.classList.add('ok'))" onerror="this.parentNode.classList.add('ok')"><h1>{e(h["title"])}</h1><p>{e(h["text"])}</p></section>
 <section class="statement" data-title="{e(s["brand"])}"><div class="stick"><h2 class="huge">{e(st["big"])}</h2>
