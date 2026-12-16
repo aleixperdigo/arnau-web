@@ -77,6 +77,13 @@ function frame() {
   if (net && !still) { const r = net.getBoundingClientRect(); floats.forEach(im => im.style.transform = `translateY(${(r.top) * +im.dataset.speed}px)`); }
   for (const { sec, ws } of words) {
     const r = sec.getBoundingClientRect(), t = still ? 1 : -r.top / (r.height - vh) * 1.1, n = ws.length;
+    if (!document.documentElement.classList.contains('v1')) {
+      // v2: entra abans de cobrir la pantalla; a mitja pantalla la 1a línia, a pantalla completa totes
+      const s = still ? 1 : (vh - r.top) / vh, tops = [...new Set(ws.map(w => w.offsetTop))], NL = tops.length;
+      ws.forEach(w => { const L = tops.indexOf(w.offsetTop), line = ws.filter(x => x.offsetTop === w.offsetTop), j = line.indexOf(w);
+        w.style.setProperty('--p', ease((s - L / NL - j / line.length * .5 / NL) / (.5 / NL))); });
+      continue;
+    }
     ws.forEach((w, i) => w.style.setProperty('--p', ease((t - i / n * .75) / .3)));
   }
   // la frase gigante sale de debajo de la foto de portada: empieza escondida tras ella y baja más despacio que el scroll
