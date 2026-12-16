@@ -19,7 +19,6 @@
     "specs": [
       "15+ años",
       "200+ músicos y DJs",
-      "20 clientes seleccionados",
       "Barcelona"
     ]
   },
@@ -77,7 +76,8 @@
     "label": "Red",
     "stat": "200+",
     "stat_label": "Músicos y DJs",
-    "text": "El talento adecuado para cada contexto, desde la programación habitual hasta eventos especiales y activaciones de marca."
+    "text": "El talento adecuado para cada contexto, desde la programación habitual hasta eventos especiales y activaciones de marca.",
+    "more": "Y más…"
   },
   "about": {
     "label": "Experiencia",

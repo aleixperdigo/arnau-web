@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"arnau-web","runtimeExecutable":"/usr/bin/python3","runtimeArgs":["serve.py"],"port":8190}]}

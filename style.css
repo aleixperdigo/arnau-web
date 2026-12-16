@@ -48,9 +48,9 @@ ul,ol{list-style:none}
 .statement .stick{position:relative}
 .statement .specs{margin-top:28vh;font-size:clamp(1.4rem,2.9vw,2.45rem);line-height:1.05}
 .specs span:nth-child(3),.specs span:last-child{text-align:right}
-.statement>.specs{margin-top:12vh}
+.statement>.specs{margin-top:12vh;grid-template-columns:repeat(3,1fr)}.statement>.specs span:nth-child(2){text-align:center}
 
-.intro{padding:20vh var(--pad);text-align:center}
+.intro{padding:20vh var(--pad) 14vh;text-align:center}
 /* el texto se abre por el centro cuando cruza la mitad de la pantalla y se cierra al pasar (OTTO) */
 .part{position:relative}
 .part .wd{white-space:nowrap}
@@ -91,14 +91,12 @@ ul,ol{list-style:none}
 .more p{text-transform:none;font-size:clamp(.95rem,1.1vw,1.08rem);line-height:1.45;margin-top:18px;color:#6d6864}
 
 /* red de artistas: fotos giradas que flotan a distinta velocidad */
-.network{position:relative;overflow:clip;min-height:200vh;padding:0 var(--pad)}
-.collage{position:sticky;top:0;height:100svh;margin-bottom:-100svh;pointer-events:none;overflow:hidden}
-.collage img{position:absolute;aspect-ratio:3/4;object-fit:cover;will-change:transform}
-.collage img:nth-child(3n){aspect-ratio:4/3}
-.net{position:relative;z-index:2;padding:110vh 0 10vh;text-align:center}
+.network{position:relative;padding:0 var(--pad)}
+.net{position:relative;padding:22vh 0 14vh;text-align:center}
 .roster{max-width:1520px;font-size:26px;margin:60px auto 0;border-top:1px solid var(--mute)}
 .roster li{display:flex;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--mute);transition:padding .3s}
 .roster li span:last-child{color:var(--mute)}
+.roster li span:first-child{text-align:left;flex:none;white-space:nowrap}.roster li span:last-child{text-align:right;flex:0 1 auto}  /* nombre a la izquierda, rol a la derecha; el rol parte en dos líneas si no cabe */
 /* fondo de papel solo detrás del texto (no franjas): las fotos del collage pasan por debajo y el texto se lee */
 .net .hl,.roster li span{background:var(--dots),var(--bg);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .2em}
 .roster li:hover{padding-left:10px}
@@ -117,6 +115,7 @@ ul,ol{list-style:none}
 /* índices con rayas: la sección se queda fija y cada fila sube desde abajo de la pantalla hasta su sitio, una a una con el scroll */
 .list{height:calc(100svh + (var(--n) - 1) * 45vh)}
 .lpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.lpin::before,.lpin::after{content:"";flex:7}.lpin::after{flex:13}  /* hueco de arriba un 30 % menor que centrado */
 .list .label{text-align:center;color:var(--ink);font-size:clamp(1.3rem,2.4vw,2.4rem);margin-bottom:3vh}
 .list ol{list-style:none;margin:0;padding:0}
 .list li{position:relative;display:grid;grid-template-columns:clamp(3rem,8vw,9rem) 1fr;align-items:baseline;padding:1.8vh 0;transform:translateY(var(--ly,0px));opacity:var(--lo,1)}
@@ -128,7 +127,7 @@ ul,ol{list-style:none}
 .bx{padding:24vh var(--pad);text-align:center}
 .bx p{text-transform:none;font-size:clamp(1.4rem,3.2vw,3.2rem);margin-bottom:2vh}
 .clients{padding:8vh var(--pad) 18vh;text-align:center}
-.clients ul{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 56px;max-width:1100px;margin:30px auto 0;font-size:clamp(1rem,1.6vw,1.5rem)}
+.clients ul{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:44px 24px;max-width:1100px;margin:30px auto 0;font-size:clamp(1rem,1.6vw,1.5rem)}
 .clients ul{align-items:center}.clients .lg{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .clients a{transition:opacity .3s,color .3s}.clients ul:hover a{opacity:.35}.clients ul a:hover{opacity:1;color:var(--acc)}
 .cta{padding:14vh var(--pad) var(--pad);text-align:center}
@@ -145,7 +144,8 @@ footer{display:flex;justify-content:space-between;margin-top:26vh;color:var(--mu
   .bar nav a:not(.langs a){display:none}
   .specs{grid-template-columns:1fr 1fr}.specs span:nth-child(odd){text-align:left}.specs span:nth-child(even){text-align:right}
   .about{grid-template-columns:1fr}
-  .collage img{width:30vw!important}
+  .clients ul{grid-template-columns:repeat(2,1fr)}.statement>.specs{grid-template-columns:1fr}.statement>.specs span{text-align:left!important}
+
   #follow,.specs.mid{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .fade:not(.in){opacity:1;transform:none}.rise .m>span{transform:none}}
@@ -179,3 +179,28 @@ html:not(.v1) .card{padding:0 clamp(16px,3.6vw,64px)}
 html:not(.v1) .card :is(h3,p){max-width:none}
 html:not(.v1) .sky{aspect-ratio:16/5}
 html:not(.v1) .closing{height:160vh}
+
+/* bloc del titular sense fotos (Arnau, 16 dic): parallax per capes + aparicions amb màscara */
+.statement{padding:18vh 0 6vh}
+.statement .huge{position:relative;top:auto;translate:0 calc(var(--sy,0) * .22px)}
+.statement>.specs{margin-top:16vh}
+.statement>.specs>span{translate:0 calc(var(--sy,0) * var(--k) * 1px)}
+.statement>.specs>span:nth-child(1){--k:-.04}.statement>.specs>span:nth-child(2){--k:-.1}.statement>.specs>span:nth-child(3){--k:-.16}
+@media (max-width:820px){.statement>.specs>span:nth-child(n){--k:-.06}}
+.intro>*{translate:0 calc(var(--sy,0) * .4px)}  /* el bloc "first seconds" va més ràpid que la resta */
+/* xarxa sense fotos (Arnau, 16 dic): comptador amb l'scroll + tracklist que es carrega */
+.cnt{font-variant-numeric:tabular-nums}.pl{transition:opacity .4s}
+.roster.load{border-top-color:transparent}
+.roster.load li{position:relative;border-bottom-color:transparent}
+.roster.load li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--mute);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.1,1) calc(var(--i) * 220ms)}
+.roster.load li:first-child::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--mute);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.roster.load li span:last-child{opacity:0;translate:2em 0;transition:opacity .8s,translate .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i) * 220ms + 600ms)}
+.roster.load li.in::after,.roster.load li.in::before{transform:none}
+.roster.load li.in span:last-child{opacity:1;translate:none}
+@media (max-width:820px){.roster{font-size:20px}}  /* móvil: el rol cabe en 1-2 líneas */
+/* "and more…" com a última fila de la llista */
+.roster li.etc{justify-content:flex-start;color:var(--mute)}
+/* v2: el rosa puja i es menja l'about (enganxat a baix, s'encongeix i s'enfosqueix) */
+html:not(.v1) .about{position:sticky;top:var(--stk,0px);z-index:0;transform-origin:50% 100%;scale:calc(1 - var(--eat,0) * .1);opacity:calc(1 - var(--eat,0) * .7)}
+html:not(.v1) .closing{position:relative;z-index:1;border-radius:calc((1 - var(--eat,0)) * 48px) calc((1 - var(--eat,0)) * 48px) 0 0}
+html:not(.v1) :is(.clients,.cta){position:relative;z-index:1;background:var(--bg)}  /* tapen l'about enganxat, que seguiria darrere fins al final */

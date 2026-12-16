@@ -28,10 +28,6 @@ e = html.escape
 KIND = ['set', 'playlist', 'identity']  # cabeceras animadas: ecualizador, ciclo del día, anillos de marca
 CARD_SKY = [('#f2f2f2', '#b3b1b0')] * 3  # tarjetas pixeladas (de la versión gris)
 SHOTS = ['arnau-booth.webp', 'isa-rojas.webp', 'arnau-flash.webp']  # foto-objeto de cada servicio
-COLLAGE = [  # fotos flotantes: (imagen, left %, top %, ancho vw, giro, velocidad)
-    ('arnau-club.webp', 34, 18, 20, -12, .18), ('in-store.webp', 58, 22, 13, -14, .32), ('isa-rojas.webp', 70, 48, 11, -16, .45),
-    ('tomas-piano.webp', 44, 62, 10, -10, .26), ('vinyl-blue.webp', 16, 52, 12, -13, .38), ('arnau-white.webp', 76, 14, 9, -18, .5),
-    ('arnau-flash.webp', 24, 10, 9, -8, .6)]
 
 def page(c, lang):
     s = site
@@ -52,8 +48,7 @@ def page(c, lang):
 </div>
 <div class="sheet">{corners(x["specs"])}<p class="say">{e(x["text"])}</p>{more(x["more"])}</div></section>''' for i, x in enumerate(items))
     cards = ''.join(f'<article class="card"><canvas class="sky" width="32" height="10" data-kind="{KIND[i % 3]}" data-a="{a}" data-b="{bb}" aria-hidden="true"></canvas><div class="cap"><span>0{i+1}</span><span>{e(x["name"])}</span></div><h3>{e(x["sub"])}</h3><p>{e(x["text"])}</p><a class="go" href="#obj{i+1}">{e(c["ui"]["more"])}</a></article>' for i, (x, (a, bb)) in enumerate(zip(items, CARD_SKY)))
-    collage = ''.join(f'<img src="/img/{f}" alt="" loading="lazy" style="left:{l}%;top:{t}%;width:{w}vw;rotate:{g}deg" data-speed="{v}">' for f, l, t, w, g, v in COLLAGE)
-    roster = ''.join(f'<li data-img="{src(x["img"])}"><span>{e(x["name"])}</span><span>{e(x["role"])}</span></li>' for x in s['roster'] if not x['name'].lower().startswith('pending'))
+    roster = ''.join(f'<li data-img="{src(x["img"])}"><span>{e(x["name"])}</span><span>{e(x["role"])}</span></li>' for x in s['roster'] if not x['name'].lower().startswith('pending')) + (f'<li class="etc"><span>{e(r["more"])}</span></li>' if r.get('more') else '')
     lst = lambda k: f'<section id="{k}" class="list" style="--n:{len(c[k]["items"])}" data-title="{e(c[k]["nav"])}"><div class="lpin"><p class="label">{e(c[k]["nav"])}:</p><ol>' + ''.join(f'<li><span>{i+1:02d}</span><h3>{e(x)}</h3></li>' for i, x in enumerate(c[k]["items"])) + '</ol></div></section>'
     col = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
     return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><script>try{{if(localStorage.ver=="v1")document.documentElement.classList.add("v1")}}catch(e){{}}</script><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,19 +61,18 @@ def page(c, lang):
 <span id="now"></span><nav><a href="#about">{e(c["nav"]["about"])}</a><a href="{mail}">{e(c["nav"]["contact"])}</a><span class="langs">{langs}</span><button class="ver" type="button" title="Versió anterior / previous version" aria-label="Versió anterior">*</button></nav></header>
 <main>
 <section class="hero" data-title=""><img src="/img/arnau-white-hero.webp" alt="{e(s["brand"])}" fetchpriority="high" decoding="sync" onload="document.fonts.ready.then(() => this.parentNode.classList.add('ok'))" onerror="this.parentNode.classList.add('ok')"><h1>{e(h["title"])}</h1><p>{e(h["text"])}</p></section>
-<section class="statement" data-title="{e(s["brand"])}"><div class="stick"><h2 class="huge">{e(st["big"])}</h2>
-<div class="column"><img src="/img/in-store.webp" alt="" loading="lazy"><img src="/img/vinyl-blue.webp" alt="" loading="lazy"><img src="/img/arnau-club.webp" alt="" loading="lazy"></div></div>{corners(st["specs"])}</section>
+<section class="statement" data-title="{e(s["brand"])}"><div class="stick"><h2 class="huge">{e(st["big"])}</h2></div>{corners(st["specs"])}</section>
 <section class="intro" data-title="{e(it["label"])}"><p class="label">{e(it["label"])}</p><h2 class="mid part">{e(it["big"])}</h2>{more(it["more"])}</section>
 {lst('run')}
 {objects}
 <section id="coll" class="coll" data-title="{e(co["label"])}"><h2 class="mid">{e(co["label"])}</h2><div class="cards">{cards}</div></section>
 {lst('around')}
-<section class="network" data-title="{e(r["label"])}"><div class="collage">{collage}</div><div class="net"><p class="label"><span class="hl">{e(r["label"])}</span></p><h2 class="mid"><span class="hl">{e(nw["big"])}</span></h2><p class="say"><span class="hl">{e(r["text"])}</span></p><ul class="roster">{roster}</ul></div></section>
+<section class="network" data-title="{e(r["label"])}"><div class="net"><p class="label"><span class="hl">{e(r["label"])}</span></p><h2 class="mid"><span class="hl">{e(nw["big"])}</span></h2><p class="say"><span class="hl">{e(r["text"])}</span></p><ul class="roster">{roster}</ul></div></section>
 <section id="about" class="about" data-title="{e(s["brand"])}"><figure><img src="/img/arnau-portrait.webp" alt="{e(s["brand"])}" loading="lazy"></figure>
 <div><p class="label">{e(c["about_sign"])}</p><h2 class="mid">{e(s["brand"])}</h2><p class="say">{e(ab["text"])}</p>
 <div class="cols"><div><p class="label">{e(ab["projects_label"])}</p><ul>{col(s["projects"])}</ul></div><div><p class="label">{e(ab["brands_label"])}</p><ul>{col(s["brands"])}</ul></div></div></div></section>
 <section class="closing" data-title="{e(c["bx"]["big"])}"><div class="pin2"><h2 class="huge words">{e(c["bx"]["pre"] + ("" if c["bx"]["pre"].endswith("'") else " ") + c["bx"]["big"])}</h2></div></section>
-<section class="clients" data-title="{e(c["clients"]["label"])}"><p class="label">{e(c["clients"]["label"])} ({len(s["clients"])})</p><ul>{''.join(f'<li><a href="https://{CLIENT_URL[x]}" target="_blank" rel="noopener">{logo(x)}</a></li>' if x in CLIENT_URL else f'<li>{e(x)}</li>' for x in s["clients"])}</ul></section>
+<section class="clients" data-title="{e(c["clients"]["label"])}"><p class="label">{e(c["clients"]["label"])}</p><ul>{''.join(f'<li><a href="https://{CLIENT_URL[x]}" target="_blank" rel="noopener">{logo(x)}</a></li>' if x in CLIENT_URL else f'<li>{e(x)}</li>' for x in s["clients"])}</ul></section>
 <section id="cta" class="cta" data-title="{e(c["nav"]["contact"])}"><h2 class="mid">{e(cta["big"])}</h2><a class="buy" href="{mail}"><span>{e(cta["button"])}</span></a>
 <footer><span>©2026. {e(s["brand"])}. {e(c["footer"]["rights"])}</span>{f'<a href="https://instagram.com/{s["instagram"]}">Instagram</a>' if s["instagram"] else ""}</footer></section>
 </main><script src="/app.js?v={V}" defer></script></body></html>'''

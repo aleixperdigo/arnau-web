@@ -14,6 +14,13 @@ if (rise) {
   rise.classList.add('rise');
   rise.innerHTML = rise.textContent.trim().split(/\s+/).map((w, i) => `<span class="m"><span style="--i:${i}">${w}</span></span>`).join(' ');
   new IntersectionObserver(([e], o) => e.isIntersecting && (rise.classList.add('in'), o.disconnect()), { rootMargin: '0px 0px -15% 0px' }).observe(rise);
+  // xifres de sota: cada una puja darrere la seva màscara, escalonades, quan entren a pantalla
+  const sp = document.querySelector('.statement>.specs');
+  if (sp) {
+    sp.classList.add('rise');
+    sp.querySelectorAll('span').forEach((el, i) => el.innerHTML = `<span class="m"><span style="--i:${3 + i * 3}">${el.innerHTML}</span></span>`);
+    new IntersectionObserver(([e], o) => e.isIntersecting && (sp.classList.add('in'), o.disconnect()), { rootMargin: '0px 0px -10% 0px' }).observe(sp);
+  }
   // cada palabra sabe a qué lado del centro cae, para abrirse hacia ese lado cuando pasan los puntos
 }
 const part = document.querySelector('.part');
@@ -40,7 +47,24 @@ const objs = [...document.querySelectorAll('.obj')].map(sec => ({ sec, shot: sec
 const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 // ---- fotos que flotan ----
 const bar = document.querySelector('.bar'), hero = document.querySelector('.hero');
-const floats = [...document.querySelectorAll('.collage img')], net = document.querySelector('.network');
+// xarxa: el número compta amb l'scroll (com pujar un fader) i la llista d'artistes entra com un tracklist que es carrega
+const cnt = (() => { const h = document.querySelector('.network .mid .hl') || document.querySelector('.network .mid'); const m = h && h.innerHTML.match(/^(\d+)(\+?)/); if (!m) return null;
+  h.innerHTML = h.innerHTML.replace(m[0], `<span class="cnt">0</span><span class="pl">${m[2]}</span>`); return { el: h.querySelector('.cnt'), pl: h.querySelector('.pl'), n: +m[1], h }; })();
+const eat = (() => { const c = document.querySelector('.closing'), a = c && c.previousElementSibling; return a ? { c, a } : null; })();
+const roster = document.querySelector('.roster');
+if (roster) {
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  // cada nom es desxifra lletra a lletra, com la pantalla d'un CDJ carregant la pista
+  const scramble = (el, delay) => { const fin = el.textContent; el.textContent = fin.replace(/\S/g, ' ');
+    setTimeout(() => { const t0 = performance.now(), dur = 700 + fin.length * 25;
+      (function step(now) { const k = Math.min(1, (now - t0) / dur), fixed = Math.floor(k * fin.length);
+        el.textContent = [...fin].map((c, i) => i < fixed || c === ' ' ? c : ABC[Math.random() * ABC.length | 0]).join('');
+        k < 1 ? requestAnimationFrame(step) : (el.textContent = fin); })(t0); }, delay); };
+  roster.classList.add('load');
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+    [...roster.children].forEach((li, i) => { li.style.setProperty('--i', i); li.classList.add('in'); still || scramble(li.firstElementChild, 250 + i * 220); });
+  }, { rootMargin: '0px 0px -15% 0px' }).observe(roster);
+}
 
 const lists = [...document.querySelectorAll('.list')].map(sec => ({ sec, rows: [...sec.querySelectorAll('li')] }));
 const cards = [...document.querySelectorAll('.card')], cardsBox = document.querySelector('.cards');
@@ -74,12 +98,19 @@ function frame() {
     o.mid.style.visibility = o.mid.getBoundingClientRect().bottom > st ? 'hidden' : '';
     o.shot.style.clipPath = u > 0 ? `inset(0 0 ${Math.max(0, o.shot.getBoundingClientRect().bottom - st)}px 0)` : '';
   }
-  if (net && !still) { const r = net.getBoundingClientRect(); floats.forEach(im => im.style.transform = `translateY(${(r.top) * +im.dataset.speed}px)`); }
+  // parallax del titular i les xifres: cadascú a la seva velocitat respecte al centre de la pantalla
+  if (!still) document.querySelectorAll('.statement,.intro').forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) el.style.setProperty('--sy', (r.top + r.height / 2 - vh / 2).toFixed(1)); });
+  // el rosa es menja la secció anterior: l'about es queda enganxat a baix, s'encongeix i s'apaga mentre el rosa li puja per sobre
+  // sticky amb top = alçada de pantalla - alçada de l'about: es fixa just quan el seu peu toca el peu de la pantalla
+  if (eat) eat.a.style.setProperty('--stk', `${Math.min(0, vh - eat.a.offsetHeight)}px`);
+  if (eat && !still) { const k = Math.min(1, Math.max(0, (vh - eat.c.getBoundingClientRect().top) / vh)); eat.a.style.setProperty('--eat', k.toFixed(3)); eat.c.style.setProperty('--eat', k.toFixed(3)); }
+  if (cnt) { const r = cnt.h.getBoundingClientRect(), k = still ? 1 : ease((vh * .95 - r.top) / (vh * .55)), v = Math.round(cnt.n * k);
+    if (cnt.el.textContent != v) cnt.el.textContent = v; cnt.pl.style.opacity = k >= 1 ? 1 : 0; }
   for (const { sec, ws } of words) {
     const r = sec.getBoundingClientRect(), t = still ? 1 : -r.top / (r.height - vh) * 1.1, n = ws.length;
     if (!document.documentElement.classList.contains('v1')) {
-      // v2: entra abans de cobrir la pantalla; a mitja pantalla la 1a línia, a pantalla completa totes
-      const s = still ? 1 : (vh - r.top) / vh, tops = [...new Set(ws.map(w => w.offsetTop))], NL = tops.length;
+      // v2: es desplega amb l'scroll, ja a la vista: la 1a línia mentre el bloc puja fins a fixar-se, la 2a mentre està fix
+      const s = still ? 1 : (vh * .5 - r.top) / (vh * 1.1), tops = [...new Set(ws.map(w => w.offsetTop))], NL = tops.length;
       ws.forEach(w => { const L = tops.indexOf(w.offsetTop), line = ws.filter(x => x.offsetTop === w.offsetTop), j = line.indexOf(w);
         w.style.setProperty('--p', ease((s - L / NL - j / line.length * .5 / NL) / (.5 / NL))); });
       continue;

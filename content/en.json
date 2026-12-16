@@ -19,7 +19,6 @@
     "specs": [
       "15+ years",
       "200+ musicians & DJs",
-      "20 selected clients",
       "Barcelona"
     ]
   },
@@ -77,7 +76,8 @@
     "label": "Network",
     "stat": "200+",
     "stat_label": "Musicians and DJs",
-    "text": "The right talent for every context, from regular programming to special events and brand activations."
+    "text": "The right talent for every context, from regular programming to special events and brand activations.",
+    "more": "And more…"
   },
   "about": {
     "label": "Experience",

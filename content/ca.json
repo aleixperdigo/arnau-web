@@ -19,7 +19,6 @@
     "specs": [
       "15+ anys",
       "200+ músics i DJs",
-      "20 clients seleccionats",
       "Barcelona"
     ]
   },
@@ -77,7 +76,8 @@
     "label": "Xarxa",
     "stat": "200+",
     "stat_label": "Músics i DJs",
-    "text": "El talent adequat per a cada context, des de la programació habitual fins a esdeveniments especials i activacions de marca."
+    "text": "El talent adequat per a cada context, des de la programació habitual fins a esdeveniments especials i activacions de marca.",
+    "more": "I més…"
   },
   "about": {
     "label": "Experiència",
